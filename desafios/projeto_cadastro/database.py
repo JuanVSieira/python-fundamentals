@@ -1,7 +1,10 @@
 import sqlite3
 
+def conectar():
+    return sqlite3.connect('pessoas.db')
+
 def criar_tabela():
-    conexao = sqlite3.connect('pessoas.db')
+    conexao = conectar()
     cursor = conexao.cursor()
 
     cursor.execute("""
@@ -16,7 +19,7 @@ def criar_tabela():
     conexao.close()
 
 def inserir_pessoa(nome, idade):
-    conexao = sqlite3.connect('pessoas.db')
+    conexao = conectar()
     cursor = conexao.cursor()
 
     cursor.execute("""
@@ -26,3 +29,13 @@ def inserir_pessoa(nome, idade):
 
     conexao.commit()
     conexao.close()
+
+def listar_pessoas_db():
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT nome, idade FROM pessoas")
+    dados = cursor.fetchall()
+
+    conexao.close()
+    return dados

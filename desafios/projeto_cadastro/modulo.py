@@ -1,6 +1,6 @@
 from time import sleep
 from database import inserir_pessoa
-
+from database import listar_pessoas_db
 
 def leia_nome():
     
@@ -26,19 +26,16 @@ def cadastrar_pessoa(nome, idade):
     print('Cadastro feito com sucesso!')
 
 def listar_pessoas():
-    try:
-        with open('lista.txt', 'r', encoding= 'UTF-8') as arquivo:
-            dados = arquivo.readlines()
-            if not dados:
-                print('Nenhuma pessoa cadastrada.')
-                return
-            
-            titulo('=', 50, 'PESSOAS CADASTRADAS')
-            for pessoa in dados:
-                nome, idade = pessoa.strip().split(';')
-                print(f'{nome:<35}{idade:<5}ano(s)')
-    except FileNotFoundError:
-        print('Arquivo inexistente. Faça o cadastro de pessoas primeiro.')
+    pessoas = listar_pessoas_db()
+
+    if not pessoas:
+        print('Nenhuma pessoa cadastrada.')
+        return
+
+    titulo('=', 50, 'PESSOAS CADASTRADAS')
+    for nome, idade in pessoas:
+        print(f'{nome:<35}{idade:<5}ano(s)')
+
 
 def menu():
 
